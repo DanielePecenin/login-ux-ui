@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="phone">
+
+<h2>LOGIN</h2>
+
+<form onsubmit="fazerLogin(event)">
+
+<input type="email" id="email" placeholder="Email" required>
+<input type="password" id="senha" placeholder="Senha" required>
+
+<div class="options">
+<label class="lembrar">
+<input type="checkbox"> Lembrar-me
+</label>
+
+<a href="codigo.html">Redefinir senha</a>
+</div>
+
+<button type="submit">Login</button>
+
+<a class="link" href="cadastro.html">Meu cadastro</a>
+
+</form>
+
+</div>
+
+<script>
+function fazerLogin(event){
+event.preventDefault();
+
+const email = document.getElementById("email").value.trim();
+const senha = document.getElementById("senha").value.trim();
+
+const emailSalvo = localStorage.getItem("usuarioEmail");
+const senhaSalva = localStorage.getItem("usuarioSenha");
+
+if(email === emailSalvo && senha === senhaSalva){
+    window.location.href = "sucesso.html";
+}else{
+    window.location.href = "erro.html";
+}
+}
+</script>
+
+</body>
+</html>

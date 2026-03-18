@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="phone">
+
+<h2>Cadastro</h2>
+
+<form onsubmit="cadastrar(event)">
+
+<input type="text" id="nome" placeholder="Nome completo" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="password" id="senha" placeholder="Senha" required>
+
+<button type="submit">Cadastrar</button>
+
+</form>
+
+</div>
+
+<script>
+function cadastrar(event){
+event.preventDefault();
+
+const nome = document.getElementById("nome").value;
+const email = document.getElementById("email").value;
+const senha = document.getElementById("senha").value;
+
+localStorage.setItem("usuarioEmail", email);
+localStorage.setItem("usuarioSenha", senha);
+
+window.location.href = "cadastro-sucesso.html";
+}
+</script>
+
+</body>
+</html>
